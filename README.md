@@ -1,33 +1,29 @@
-# BOE Intelligence Studio — Fixed Streamlit Package
-
-This package fixes `ModuleNotFoundError: No module named Extract_BoE_2026`.
-
-## Recommended deployment
-
-Upload the complete folder to GitHub and use this Streamlit main file:
-
-```text
-BOE_Excel_Extraction.py
-```
-
-The app first loads the unchanged `Extract_BoE_2026.py` beside it. If that file is missing, it automatically uses an exact embedded copy of the same original source, so the app still starts.
+# BOE Intelligence Studio
 
 ## Files
 
-- `BOE_Excel_Extraction.py` — standalone-safe Streamlit interface
-- `Extract_BoE_2026.py` — original extractor, unchanged
+- `BOE_Advanced_UI.py` — advanced Streamlit UI and validation layer
+- `Extract_BoE_2026.py` — original extraction engine, preserved unchanged
 - `requirements.txt` — Python dependencies
-- `.streamlit/config.toml` — theme settings
+- `.streamlit/config.toml` — dark presentation theme
 
-## GitHub structure
+## Run locally
 
-```text
-repository-root/
-├── .streamlit/
-│   └── config.toml
-├── BOE_Excel_Extraction.py
-├── Extract_BoE_2026.py
-└── requirements.txt
+```bash
+pip install -r requirements.txt
+streamlit run BOE_Advanced_UI.py
 ```
 
-Python filenames are case-sensitive on Streamlit Cloud. Do not rename `Extract_BoE_2026.py` unless you use the standalone fallback main file above.
+## Streamlit Community Cloud
+
+Use this as the main file path:
+
+```text
+BOE_Advanced_UI.py
+```
+
+Keep `Extract_BoE_2026.py` in exactly the same repository folder. The UI now shows a clear in-app diagnostic instead of crashing with a raw `ModuleNotFoundError` when the engine file is missing.
+
+## Design note
+
+The UI uses advanced CSS motion, glass panels, responsive layouts, animated gradients, quality gauges and custom result cards. It remains a Streamlit application; a fully custom React/Next.js frontend still provides deeper DOM-level control than Streamlit.
