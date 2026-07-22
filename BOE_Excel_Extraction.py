@@ -640,17 +640,8 @@ def render_result(result: ExtractionResult, result_index: int, total_results: in
 
 
 with st.sidebar:
-    st.markdown("## 📦 BOE Studio")
+    st.markdown("## 📦 BOE ")
     st.caption("Streamlit presentation layer")
-    st.success("Original engine: connected (standalone-safe)")
-    st.markdown("### Processing model")
-    st.write("• One Excel workbook per uploaded PDF")
-    st.write("• Original sheets and formulas retained")
-    st.write("• No OCR or AI guessing")
-    st.write("• Validation shown separately")
-    st.markdown("### Best results")
-    st.write("Use searchable ICEGATE/BOE PDFs with a selectable text layer and visible tables.")
-    st.markdown("### File limit")
     st.write(f"Up to {MAX_FILE_SIZE_MB} MB per PDF")
 
 
